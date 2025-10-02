@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Template Proyectos de ML — Formulario Interactivo</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#1f6feb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{background:#0b1526;color:#fff;padding:20px}
+  header h1{margin:0 0 6px 0;font-size:20px}
+  header p{margin:0;font-size:13px;color:#cbd5e1}
+  main{max-width:1100px;margin:24px auto;padding:0 16px}
+  .section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 8px;margin:12px 0}
+  .section h2{margin:0 0 6px 0;font-size:18px}
+  .hint{color:var(--muted);font-size:12px;margin-bottom:10px}
+  label{font-weight:600;display:block;margin-top:10px}
+  input[type="text"],input[type="number"],textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  .diagram-textarea{min-height:180px;font-family:monospace;font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px;text-align:left}
+  .btn{appearance:none;border:1px solid transparent;border-radius:8px;padding:9px 12px;font-weight:600;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-ghost{background:#0f172a;color:#fff;border:1px solid #23314d}
+  .btn-outline{background:#fff;border:1px solid var(--line);color:#111827}
+  .btn-delete{background:#dc3545;color:#fff;padding:6px 12px;font-size:13px;border-radius:6px}
+  .btn-delete:hover{background:#c82333}
+  .controls{position:sticky;bottom:0;background:#0b1526;padding:12px 0;border-top:1px solid #0f172a;margin-top:18px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .row-btns{display:flex;gap:8px;margin-top:8px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px}
+  .success-msg{background:#d4edda;border:1px solid #c3e6cb;color:#155724;padding:12px;border-radius:8px;margin:10px 0;display:none}
+  @media print {
+    .controls{display:none}
+    .btn{display:none}
+    .section{page-break-inside:avoid}
+    header{background:#fff;color:#000;border-bottom:2px solid #000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>GRUPO 17 INCAE — Formulario Interactivo — Implementación de Proyectos de ML</h1>
+  <p>Basado en el ciclo de implementación (entendimiento → datos → preparación → modelo → evaluación → deployment) y en ingeniería de requisitos/casos de uso/arquitectura. Metodología CRISP-DM.</p>
+</header>
+
+<main id="app">
+  <!-- 1. Equipo -->
+  <section class="section">
+    <h2>1) Equipo Consultor y Roles</h2>
+    <p class="hint">Ejemplo: Data Scientist (features/validación), MLOps (CI/CD y monitoreo), Product Manager (roadmap), Compliance (normativas).</p>
+    <label>Integrantes y responsabilidades</label>
+    <textarea id="equipo" placeholder="Liste cada miembro del equipo con su rol y responsabilidades principales..."></textarea>
+  </section>
+
+  <!-- 2. Problema / Objetivos / Usuario / Proceso / Beneficios / Riesgos -->
+  <section class="section">
+    <h2>2) Contexto de Negocio</h2>
+    <div class="grid2">
+      <div>
+        <label>Problema identificado</label>
+        <textarea id="problema" placeholder="Dolor, alcance, costo actual, urgencia..."></textarea>
+      </div>
+      <div>
+        <label>Objetivos del proyecto (SMART)</label>
+        <textarea id="objetivos" placeholder="Qué KPI cambia, cuánto y cuándo..."></textarea>
+      </div>
+      <div>
+        <label>Perspectiva del usuario</label>
+        <textarea id="usuario" placeholder="¿Quiénes son los usuarios finales? ¿Qué necesitan?"></textarea>
+      </div>
+      <div>
+        <label>Descripción del proceso a intervenir con IA</label>
+        <textarea id="procesoIA" placeholder="Proceso actual que se optimizará con ML..."></textarea>
+      </div>
+      <div>
+        <label>Beneficios esperados</label>
+        <textarea id="beneficios" placeholder="Beneficios financieros, operacionales y estratégicos..."></textarea>
+      </div>
+      <div>
+        <label>Riesgos y mitigaciones</label>
+        <textarea id="riesgos" placeholder="Principales riesgos del proyecto y cómo mitigarlos..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Proceso actual (AS-IS) -->
+  <section class="section">
+    <h2>3) Proceso actual (AS-IS), puntos críticos y oportunidades</h2>
+    <p class="hint">Mapee el flujo; marque cuellos de botella y dónde IA aportaría (ver guía de procesos en el material base).</p>
+    <label>Descripción / enlace al diagrama</label>
+    <textarea id="asIs" placeholder="Describa el proceso actual paso a paso, identificando puntos críticos..."></textarea>
+  </section>
+
+  <!-- 4. Cadenas de valor -->
+  <section class="section">
+    <h2>4) Cadenas de Valor</h2>
+    <p class="hint">Identifique eslabones y métricas por eslabón; seleccione áreas impactadas.</p>
+    <label>Eslabones y actividades (uno por línea)</label>
+    <textarea id="valorEslabones" placeholder="Abastecimiento → Producción → Calidad → Logística → Cliente"></textarea>
+    <div class="grid2">
+      <div>
+        <label>Áreas impactadas (Ctrl/Cmd para múltiple)</label>
+        <select id="valorAreas" multiple size="7">
+          <option>Abastecimiento/Compras</option><option>Producción</option><option>Calidad</option>
+          <option>Mantenimiento/Facilities</option><option>Logística/Distribución</option>
+          <option>Comercial/Servicio</option><option>Finanzas</option><option>TI/Seguridad</option>
+        </select>
+      </div>
+      <div>
+        <label>Métricas de valor</label>
+        <table id="tblValor">
+          <thead><tr><th>Métrica</th><th>Estado actual</th><th>Meta</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="row-btns">
+          <button type="button" class="btn btn-outline" onclick="addRow('tblValor',['','',''])">Agregar métrica</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Diagrama de Hype -->
+  <section class="section">
+    <h2>5) Diagrama de Hype (Gartner Hype Cycle)</h2>
+    <p class="hint">Ubique la tecnología ML/IA que usará en el ciclo de expectativas de Gartner.</p>
+    <div class="grid2">
+      <div>
+        <label>Etapa actual</label>
+        <select id="hypeEtapa">
+          <option value="">Seleccione…</option>
+          <option>Innovación gatillo</option><option>Pico de expectativas</option>
+          <option>Desencanto</option><option>Pendiente de iluminación</option><option>Meseta de productividad</option>
+        </select>
+      </div>
+      <div>
+        <label>Horizonte a meseta</label>
+        <select id="hypeHorizonte">
+          <option value="">Seleccione…</option><option>&lt; 2 años</option><option>2–5 años</option><option>&gt; 5 años</option>
+        </select>
+      </div>
+    </div>
+    <label>Justificación y señales</label>
+    <textarea id="hypeNotas" placeholder="Explique por qué ubicó la tecnología en esta etapa y qué señales del mercado lo indican..."></textarea>
+  </section>
+
+  <!-- 6. Requerimientos funcionales -->
+  <section class="section">
+    <h2>6) Requerimientos Funcionales <span class="badge">Qué · Expectativa · Resultado</span></h2>
+    <p class="hint">Formato: Objetivo (el QUÉ hace) + Foco (la Expectativa) + Resultado (Producto o entregable)</p>
+    <table id="tblRF">
+      <thead><tr><th>Objetivo (Qué)</th><th>Foco (Expectativa)</th><th>Resultado (Producto)</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblRF',['','',''])">Agregar RF</button>
+    </div>
+  </section>
+
+  <!-- 7. Requerimientos no funcionales -->
+  <section class="section">
+    <h2>7) Requerimientos No Funcionales <span class="badge">Cómo · Requerimiento · Característica</span></h2>
+    <p class="hint">Formato: Objetivo (el CÓMO lo hace) + Foco (el Requerimiento) + Resultado (Característica del sistema)</p>
+    <table id="tblRNF">
+      <thead><tr><th>Objetivo (Cómo)</th><th>Foco (Requerimiento)</th><th>Resultado (Característica)</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblRNF',['','',''])">Agregar RNF</button>
+    </div>
+  </section>
+
+  <!-- 8. Historias de usuario -->
+  <section class="section">
+    <h2>8) Historias de Usuario</h2>
+    <p class="hint">Formato: Como [usuario], quiero [acción] para [beneficio]. Criterios de aceptación abajo.</p>
+    <table id="tblStories">
+      <thead><tr><th>Quién (usuario)</th><th>Qué quiere (acción)</th><th>Para qué (beneficio)</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblStories',['','',''])">Agregar historia</button>
+    </div>
+    <label>Criterios de aceptación</label>
+    <textarea id="criteria" placeholder="Liste los criterios de aceptación para las historias de usuario..."></textarea>
+  </section>
+
+  <!-- 9. Casos de uso + UML -->
+  <section class="section">
+    <h2>9) Casos de Uso</h2>
+    <p class="hint">Actor · Límite del sistema · Caso de uso · Asociaciones (ver pauta del material).</p>
+    <table id="tblCU">
+      <thead><tr><th>Actor</th><th>Límite del Sistema</th><th>Caso de Uso (acción)</th><th>Asociaciones</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblCU',['','','',''])">Agregar caso de uso</button>
+    </div>
+    <label>Diagrama UML (Mermaid, editable)</label>
+    <textarea id="uml" class="diagram-textarea" placeholder="graph TD
+    Actor((Usuario)) --> UC1[Consultar Predicciones]
+    Actor --> UC2[Ver Dashboard]
+    UC1 --> Sistema
+    UC2 --> Sistema"></textarea>
+  </section>
+
+  <!-- 10. Proceso (TO-BE) -->
+  <section class="section">
+    <h2>10) Proceso Objetivo (TO-BE)</h2>
+    <p class="hint">Describa el proceso futuro con la solución ML integrada.</p>
+    <label>Descripción del proceso TO-BE</label>
+    <textarea id="tobeDesc" placeholder="Describa cómo funcionará el proceso con la solución ML implementada..."></textarea>
+    <label>Diagrama (Mermaid, editable)</label>
+    <textarea id="tobe" class="diagram-textarea" placeholder="flowchart LR
+    U[Usuario] --> I[Interfaz]
+    I --> P[Predicción ML]
+    P --> R[Resultados]
+    R --> A[Acción]"></textarea>
+  </section>
+
+  <!-- 11. Modularización a sistemas -->
+  <section class="section">
+    <h2>11) Modularización de Sistemas</h2>
+    <p class="hint">Descomposición del sistema en módulos funcionales.</p>
+    <label>Descripción de módulos</label>
+    <textarea id="modsDesc" placeholder="Liste y describa cada módulo del sistema (ingesta, procesamiento, modelo, API, etc.)..."></textarea>
+    <label>Arquitectura funcional (Mermaid, editable)</label>
+    <textarea id="mods" class="diagram-textarea" placeholder="flowchart TD
+    UI[Interfaz Usuario] --> API[API Gateway]
+    API --> FE[Feature Engineering]
+    DB[(Base de Datos)] --> FE
+    FE --> ML[Motor ML]
+    ML --> REG[Model Registry]
+    ML --> PRED[Servicio Predicción]"></textarea>
+  </section>
+
+  <!-- 12. Fases subsiguientes (EDA, Prep, Model, Eval, Deploy, Gov, Change, ROI) -->
+  <section class="section">
+    <h2>12) Fases Técnicas y de Cambio (CRISP-DM)</h2>
+    <div class="grid2">
+      <div>
+        <label>Entendimiento de datos</label>
+        <textarea id="eda" placeholder="Fuentes de datos, calidad, exploración inicial, estadísticas descriptivas..."></textarea>
+      </div>
+      <div>
+        <label>Preparación de datos</label>
+        <textarea id="prep" placeholder="Limpieza, transformación, feature engineering, split train/test..."></textarea>
+      </div>
+      <div>
+        <label>Desarrollo del modelo</label>
+        <textarea id="model" placeholder="Algoritmos candidatos, hiperparámetros, entrenamiento, validación..."></textarea>
+      </div>
+      <div>
+        <label>Evaluación</label>
+        <textarea id="eval" placeholder="Métricas técnicas (accuracy, F1, RMSE), métricas de negocio, fairness..."></textarea>
+      </div>
+      <div>
+        <label>Deployment/MLOps</label>
+        <textarea id="mlops" placeholder="Arquitectura, CI/CD, monitoreo de drift, alertas, reentrenamiento, rollback..."></textarea>
+      </div>
+      <div>
+        <label>Gobernanza/Ethics by design</label>
+        <textarea id="gov" placeholder="Políticas, auditorías, model cards, data sheets, cumplimiento normativo..."></textarea>
+      </div>
+      <div>
+        <label>Gestión del cambio y adopción</label>
+        <textarea id="change" placeholder="Stakeholders, capacitación, champions, plan de comunicaciones..."></textarea>
+      </div>
+      <div>
+        <label>Economía / ROI</label>
+        <textarea id="roi" placeholder="TCO, escenarios, hitos de valor, payback, análisis de sensibilidad..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Matrices y plan -->
+  <section class="section">
+    <h2>13) Matrices y Plan de Proyecto</h2>
+    
+    <label>Matriz RACI</label>
+    <p class="hint">R=Responsable, A=Accountable (aprueba), C=Consultado, I=Informado</p>
+    <table id="tblRaci">
+      <thead><tr><th>Actividad</th><th>R</th><th>A</th><th>C</th><th>I</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblRaci',['','','','',''])">Agregar fila RACI</button>
+    </div>
+
+    <label>Matriz de Riesgos</label>
+    <table id="tblRisk">
+      <thead><tr><th>Riesgo</th><th>Impacto</th><th>Prob.</th><th>Mitigación</th><th>Owner</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblRisk',['','','','',''])">Agregar riesgo</button>
+    </div>
+
+    <label>Roadmap</label>
+    <table id="tblRoad">
+      <thead><tr><th>Hito</th><th>Fecha</th><th>Responsable</th><th>Entregable</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblRoad',['','','',''])">Agregar hito</button>
+    </div>
+
+    <label>Dashboard de KPIs</label>
+    <table id="tblKpi">
+      <thead><tr><th>Métrica</th><th>Línea base</th><th>Meta</th><th>Frecuencia</th><th>Fuente</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns">
+      <button type="button" class="btn btn-outline" onclick="addRow('tblKpi',['','','','',''])">Agregar KPI</button>
+    </div>
+  </section>
+
+  <!-- Botonera -->
+  <div class="controls">
+    <div class="wrap">
+      <button type="button" class="btn btn-primary" id="btnPdf">Exportar PDF</button>
+      <button type="button" class="btn btn-ghost" id="btnWord">Exportar Word</button>
+      <button type="button" class="btn btn-outline" id="btnJson">Descargar JSON</button>
+      <button type="button" class="btn btn-outline" id="btnClear">Limpiar</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Utilidades de tabla (agregar/eliminar)
+  function addRow(tableId, values){
+    const tbody = document.querySelector(`#${tableId} tbody`);
+    const tr = document.createElement('tr');
+    values.forEach(v=>{
+      const td=document.createElement('td');
+      const inp=document.createElement('input');
+      inp.type='text'; inp.value=v||'';
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    const tdDel=document.createElement('td');
+    tdDel.className='action-cell';
+    const btn=document.createElement('button');
+    btn.type='button'; 
+    btn.className='btn btn-delete'; 
+    btn.textContent='✕ Eliminar';
+    btn.title='Eliminar esta fila';
+    btn.onclick=()=>{
+      if(confirm('¿Eliminar esta fila?')) {
+        tr.remove();
+      }
+    };
+    tdDel.appendChild(btn); tr.appendChild(tdDel);
+    tbody.appendChild(tr);
+  }
+
+  // Inicializar con 1 fila en tablas clave
+  ['tblRF','tblRNF','tblStories','tblCU','tblRaci','tblRisk','tblRoad','tblKpi','tblValor']
+    .forEach(id=>{
+      if(id === 'tblCU') {
+        addRow(id,['','','','']);
+      } else if(id === 'tblRaci' || id === 'tblRisk' || id === 'tblKpi') {
+        addRow(id,['','','','','']);
+      } else {
+        addRow(id,['','','']);
+      }
+    });
+
+  // Recolectar datos
+  function val(id){ const el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  function tableData(id){
+    const rows=[]; document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>{
+      rows.push(Array.from(tr.querySelectorAll('input')).map(i=>i.value));
+    }); return rows;
+  }
+  function multiSel(id){
+    const el=document.getElementById(id); return el ? Array.from(el.selectedOptions).map(o=>o.value) : [];
+  }
+  function payload(){
+    return {
+      equipo: val('equipo'),
+      problema: val('problema'),
+      objetivos: val('objetivos'),
+      usuario: val('usuario'),
+      procesoIA: val('procesoIA'),
+      beneficios: val('beneficios'),
+      riesgos: val('riesgos'),
+      proceso_as_is: val('asIs'),
+      cadenas_valor: {
+        eslabones: val('valorEslabones'),
+        areas: multiSel('valorAreas'),
+        metricas: tableData('tblValor')
+      },
+      hype: { etapa: val('hypeEtapa'), horizonte: val('hypeHorizonte'), notas: val('hypeNotas') },
+      req_func: tableData('tblRF'),
+      req_nofunc: tableData('tblRNF'),
+      historias: tableData('tblStories'),
+      criterios: val('criteria'),
+      casos_uso: tableData('tblCU'),
+      uml: val('uml'),
+      proceso_tobe_desc: val('tobeDesc'),
+      proceso_tobe: val('tobe'),
+      modularizacion_desc: val('modsDesc'),
+      modularizacion: val('mods'),
+      fases: {
+        eda: val('eda'), prep: val('prep'), model: val('model'), eval: val('eval'),
+        mlops: val('mlops'), gov: val('gov'), change: val('change'), roi: val('roi')
+      },
+      raci: tableData('tblRaci'),
+      riesgos_mat: tableData('tblRisk'),
+      roadmap: tableData('tblRoad'),
+      kpis: tableData('tblKpi')
+    };
+  }
+
+  // Exportar JSON
+  document.getElementById('btnJson').addEventListener('click', ()=>{
+    const data = payload();
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); 
+    a.download='proyecto_ml_grupo17_incae.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    alert('JSON descargado exitosamente');
+  });
+
+  // Exportar Word (.doc) usando el HTML del formulario
+  document.getElementById('btnWord').addEventListener('click', ()=>{
+    const content = document.querySelector('main').cloneNode(true);
+    // Quitar la botonera del contenido clonado
+    content.querySelectorAll('.controls').forEach(n=>n.remove());
+    // Quitar botones de eliminar
+    content.querySelectorAll('.btn').forEach(n=>n.remove());
+    const html = `
+      <html><head><meta charset="utf-8">
+      <title>Proyecto ML - Grupo 17 INCAE</title>
+      <style>
+        body{font-family:Segoe UI,Arial,sans-serif;margin:20px;line-height:1.6}
+        h1{color:#0b1526;font-size:24px}
+        h2{color:#1f6feb;font-size:18px;margin-top:20px;border-bottom:2px solid #e5e7eb;padding-bottom:5px}
+        label{font-weight:bold;display:block;margin-top:10px;color:#111827}
+        textarea,input,select{border:1px solid #ccc;padding:8px;width:100%;margin-top:5px;font-family:inherit}
+        table{border-collapse:collapse;width:100%;margin-top:10px}
+        td,th{border:1px solid #ddd;padding:8px;text-align:left}
+        th{background-color:#f7f8fa;font-weight:bold}
+        .section{margin-bottom:30px;page-break-inside:avoid}
+        .hint{color:#6b7280;font-size:12px;font-style:italic;margin-bottom:8px}
+        .badge{background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:11px}
+      </style>
+      </head><body>
+      <h1>GRUPO 17 INCAE - Formulario de Proyecto de Machine Learning</h1>
+      ${content.innerHTML}
+      </body></html>`;
+    const blob = new Blob(['\ufeff', html], {type: 'application/msword'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); 
+    a.download='proyecto_ml_grupo17_incae.doc';
+    document.body.appendChild(a); a.click(); a.remove();
+    alert('Documento Word exportado exitosamente');
+  });
+
+  // PDF (print nativo del navegador)
+  document.getElementById('btnPdf').addEventListener('click', ()=>{
+    alert('Se abrirá la ventana de impresión. Seleccione "Guardar como PDF" como destino.');
+    setTimeout(()=>window.print(), 500);
+  });
+
+  // Limpiar formulario
+  document.getElementById('btnClear').addEventListener('click', ()=>{
+    if(!confirm('¿Desea limpiar todo el formulario?')) return;
+    document.querySelectorAll('input[type="text"]').forEach(i=>i.value='');
+    document.querySelectorAll('textarea').forEach(t=>t.value='');
+    document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+    // Reiniciar tablas (deja una fila)
+    ['tblRF','tblRNF','tblStories','tblValor','tblRoad'].forEach(id=>{
+      const tb = document.querySelector(`#${id} tbody`); tb.innerHTML=''; addRow(id,['','','']);
+    });
+    ['tblCU'].forEach(id=>{
+      const tb = document.querySelector(`#${id} tbody`); tb.innerHTML=''; addRow(id,['','','','']);
+    });
+    ['tblRaci','tblRisk','tblKpi'].forEach(id=>{
+      const tb = document.querySelector(`#${id} tbody`); tb.innerHTML=''; addRow(id,['','','','','']);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+    alert('Formulario limpiado exitosamente');
+  });
+</script>
+</body>
+</html>
